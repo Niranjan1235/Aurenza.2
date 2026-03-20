@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Projects – Aurenza Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.projects-sec{padding:80px 5%;background:var(--dark-2)}
+.proj-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.pf-btn{padding:9px 22px;font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;font-family:'Jost',sans-serif;font-weight:500;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);cursor:pointer;transition:all .2s}
+.pf-btn:hover,.pf-btn.active{background:rgba(200,151,42,.12);border-color:rgba(200,151,42,.45);color:var(--gold)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.proj-card{background:var(--dark-3);border:1px solid rgba(255,255,255,.06);overflow:hidden;cursor:pointer;transition:border-color .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.proj-card:hover{border-color:rgba(200,151,42,.3);transform:translateY(-6px)}
+.proj-card-img{aspect-ratio:16/10;overflow:hidden;position:relative}
+.proj-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.16,1,.3,1);display:block}
+.proj-card:hover .proj-card-img img{transform:scale(1.07)}
+.proj-type-badge{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--dark);font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:4px 10px;z-index:2}
+.proj-card-body{padding:24px 20px}
+.pj-status{display:inline-flex;align-items:center;gap:6px;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
+.pj-ongoing{color:#4ade80}.pj-ongoing::before{content:'';width:6px;height:6px;background:#4ade80;border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+.pj-done{color:var(--gold-2)}.pj-done::before{content:'✓';margin-right:2px}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.pj-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;color:var(--white);margin-bottom:6px}
+.pj-loc{font-size:.75rem;color:var(--muted);margin-bottom:14px}
+.pj-meta{display:flex;gap:18px;flex-wrap:wrap}
+.pj-meta-item{font-size:.68rem;color:rgba(255,255,255,.35)}
+.pj-meta-item strong{color:var(--gold-2);display:block;font-size:.82rem;font-weight:500}
+.proj-card[style*="display:none"]{display:none!important}
+
+/* FEATURED BANNER */
+.featured-banner{background:var(--dark-3);padding:60px 5%;display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;margin-bottom:0}
+.fb-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.fb-img img{width:100%;height:100%;object-fit:cover;display:block}
+.fb-content{padding:48px 40px;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(200,151,42,.15);border-left:none}
+.fb-eyebrow{font-size:.58rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600}
+.fb-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:500;color:var(--white);line-height:1.2;margin-bottom:12px}
+.fb-title em{font-style:italic;color:var(--gold-2)}
+.fb-desc{font-size:.8rem;color:var(--muted);line-height:1.75;margin-bottom:24px}
+.fb-stats{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:28px}
+.fb-stat-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.fb-stat-lbl{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.fb-prog-bar{height:3px;background:rgba(255,255,255,.08);margin-bottom:8px}
+.fb-prog-fill{height:100%;background:linear-gradient(to right,var(--gold),var(--gold-2));width:72%;transition:width 1.5s cubic-bezier(.16,1,.3,1)}
+.fb-prog-label{display:flex;justify-content:space-between;font-size:.62rem;color:var(--muted)}
+
+@media(max-width:900px){
+  .projects-grid{grid-template-columns:1fr 1fr}
+  .featured-banner{grid-template-columns:1fr}
+  .fb-content{border-left:1px solid rgba(200,151,42,.15);border-top:none}
+}
+@media(max-width:768px){
+  .projects-sec{padding:56px 4%}
+  .projects-grid{grid-template-columns:1fr}
+  .proj-filter{gap:6px}
+  .pf-btn{padding:7px 14px;font-size:.6rem}
+  .featured-banner{padding:0 4%}
+  .fb-content{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="index.html"><img src="logo.png" alt="Aurenza Group"/><div class="nav-logo-text"><div class="nav-logo-name">Aurenza Group</div><div class="nav-logo-sub">Bengaluru · Est. 2025</div></div></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="interiors.html">Interiors</a></li>
+    <li><a href="construction.html">Construction</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="index.html#contact-footer" class="nav-cta">Enquire</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="index.html">Home</a><a href="interiors.html">Interiors</a>
+  <a href="construction.html">Construction</a><a href="projects.html" class="active">Projects</a>
+  <a href="careers.html">Careers</a>
+  <a href="index.html#contact-footer" class="mob-cta-btn" onclick="toggleMenu()">Enquire Now</a>
+</div>
+
+<div class="page-hero" style="background:linear-gradient(rgba(8,7,5,.75),rgba(8,7,5,.88)),url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=85&auto=format&fit=crop') center/cover no-repeat">
+  <div class="page-hero-content">
+    <div class="page-badge">Our Portfolio</div>
+    <h1 class="section-title" style="color:var(--white)">Projects That <em>Define Excellence</em></h1>
+    <div class="ph-divider"><span></span><i></i><span></span></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item reveal"><div class="stat-num">9+</div><div class="stat-lbl">Active Projects</div></div>
+  <div class="stat-item reveal" style="transition-delay:.1s"><div class="stat-num">3</div><div class="stat-lbl">Project Types</div></div>
+  <div class="stat-item reveal" style="transition-delay:.2s"><div class="stat-num">BLR</div><div class="stat-lbl">Focus City</div></div>
+  <div class="stat-item reveal" style="transition-delay:.3s"><div class="stat-num">100%</div><div class="stat-lbl">RERA Compliant</div></div>
+</div>
+
+<!-- FEATURED -->
+<div class="featured-banner">
+  <div class="fb-img reveal-left">
+    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1000&q=85&auto=format&fit=crop" alt="Celestia Tower" loading="lazy"/>
+  </div>
+  <div class="fb-content reveal-right">
+    <div class="fb-eyebrow">🌟 Featured Project</div>
+    <div class="fb-title">Celestia Tower, <em>Whitefield</em></div>
+    <div class="fb-desc">Our flagship high-rise residential project — 240 premium units across 28 floors, redefining luxury living in Bengaluru's most sought-after tech corridor.</div>
+    <div class="fb-stats">
+      <div><div class="fb-stat-num">240</div><div class="fb-stat-lbl">Units</div></div>
+      <div><div class="fb-stat-num">G+28</div><div class="fb-stat-lbl">Floors</div></div>
+      <div><div class="fb-stat-num">Q3 '26</div><div class="fb-stat-lbl">Possession</div></div>
+    </div>
+    <div class="fb-prog-bar"><div class="fb-prog-fill"></div></div>
+    <div class="fb-prog-label"><span>Construction Progress</span><span>72%</span></div>
+  </div>
+</div>
+
+<!-- ALL PROJECTS -->
+<section class="projects-sec">
+  <div class="reveal" style="margin-bottom:36px">
+    <div class="gold-tag">All Projects</div>
+    <h2 class="section-title" style="color:var(--white)">Current & <em>Completed Projects</em></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.4)">From residential towers to commercial landmarks — each a statement of our commitment.</p>
+  </div>
+  <div class="proj-filter">
+    <button class="pf-btn active" onclick="filterProj('all',this)">All Projects</button>
+    <button class="pf-btn" onclick="filterProj('ongoing',this)">🟢 Ongoing</button>
+    <button class="pf-btn" onclick="filterProj('completed',this)">✅ Completed</button>
+    <button class="pf-btn" onclick="filterProj('residential',this)">Residential</button>
+    <button class="pf-btn" onclick="filterProj('commercial',this)">Commercial</button>
+    <button class="pf-btn" onclick="filterProj('interior',this)">Interiors</button>
+  </div>
+  <div class="projects-grid" id="pg">
+    <div class="proj-card reveal" data-cat="ongoing residential"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=700&q=85&auto=format&fit=crop" alt="Celestia Tower" loading="lazy"/><div class="proj-type-badge">Residential</div></div><div class="proj-card-body"><div class="pj-status pj-ongoing">Ongoing</div><div class="pj-title">Celestia Tower</div><div class="pj-loc">📍 Whitefield, Bengaluru</div><div class="pj-meta"><div class="pj-meta-item"><strong>72%</strong>Complete</div><div class="pj-meta-item"><strong>240</strong>Units</div><div class="pj-meta-item"><strong>G+28</strong>Floors</div></div></div></div>
+    <div class="proj-card reveal" style="transition-delay:.07s" data-cat="ongoing commercial"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=85&auto=format&fit=crop" alt="Business Hub" loading="lazy"/><div class="proj-type-badge">Commercial</div></div><div class="proj-card-body"><div class="pj-status pj-ongoing">Ongoing</div><div class="pj-title">Aurenza Business Hub</div><div class="pj-loc">📍 Koramangala, Bengaluru</div><div class="pj-meta"><div class="pj-meta-item"><strong>45%</strong>Complete</div><div class="pj-meta-item"><strong>2.4L</strong>sq ft</div><div class="pj-meta-item"><strong>G+14</strong>Floors</div></div></div></div>
+    <div class="proj-card reveal" style="transition-delay:.14s" data-cat="ongoing residential"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1582407947304-fd86f28f7c57?w=700&q=85&auto=format&fit=crop" alt="Green Acres" loading="lazy"/><div class="proj-type-badge">Township</div></div><div class="proj-card-body"><div class="pj-status pj-ongoing">Ongoing</div><div class="pj-title">Green Acres Villas</div><div class="pj-loc">📍 Sarjapur Road, Bengaluru</div><div class="pj-meta"><div class="pj-meta-item"><strong>28%</strong>Complete</div><div class="pj-meta-item"><strong>180</strong>Villas</div><div class="pj-meta-item"><strong>42</strong>Acres</div></div></div></div>
+    <div class="proj-card reveal" data-cat="ongoing commercial"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=85&auto=format&fit=crop" alt="Aurenza Square" loading="lazy"/><div class="proj-type-badge">Mixed-Use</div></div><div class="proj-card-body"><div class="pj-status pj-ongoing">Ongoing</div><div class="pj-title">Aurenza Square</div><div class="pj-loc">📍 Indiranagar, Bengaluru</div><div class="pj-meta"><div class="pj-meta-item"><strong>88%</strong>Complete</div><div class="pj-meta-item"><strong>Mixed</strong>Use</div><div class="pj-meta-item"><strong>G+12</strong>Floors</div></div></div></div>
+    <div class="proj-card reveal" style="transition-delay:.07s" data-cat="completed residential"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=85&auto=format&fit=crop" alt="Heritage Heights" loading="lazy"/><div class="proj-type-badge">Residential</div></div><div class="proj-card-body"><div class="pj-status pj-done">Completed · 2024</div><div class="pj-title">Heritage Heights</div><div class="pj-loc">📍 Indiranagar, Bengaluru</div><div class="pj-meta"><div class="pj-meta-item"><strong>120</strong>Units</div><div class="pj-meta-item"><strong>G+22</strong>Floors</div><div class="pj-meta-item"><strong>3–4</strong>BHK</div></div></div></div>
+    <div class="proj-card reveal" style="transition-delay:.14s" data-cat="completed commercial"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=85&auto=format&fit=crop" alt="Tech Enclave" loading="lazy"/><div class="proj-type-badge">Commercial</div></div><div class="proj-card-body"><div class="pj-status pj-done">Completed · 2024</div><div class="pj-title">Tech Enclave</div><div class="pj-loc">📍 Electronic City, Bengaluru</div><div class="pj-meta"><div class="pj-meta-item"><strong>2.4L</strong>sq ft</div><div class="pj-meta-item"><strong>G+18</strong>Floors</div><div class="pj-meta-item"><strong>Grade</strong>A</div></div></div></div>
+    <div class="proj-card reveal" data-cat="completed residential"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=85&auto=format&fit=crop" alt="Namma Nagar" loading="lazy"/><div class="proj-type-badge">Township</div></div><div class="proj-card-body"><div class="pj-status pj-done">Completed · 2025</div><div class="pj-title">Namma Nagar Phase I</div><div class="pj-loc">📍 Yelahanka, Bengaluru</div><div class="pj-meta"><div class="pj-meta-item"><strong>320</strong>Plots</div><div class="pj-meta-item"><strong>85</strong>Acres</div><div class="pj-meta-item"><strong>100%</strong>Sold</div></div></div></div>
+    <div class="proj-card reveal" style="transition-delay:.07s" data-cat="completed interior"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=85&auto=format&fit=crop" alt="Penthouse Interiors" loading="lazy"/><div class="proj-type-badge">Interiors</div></div><div class="proj-card-body"><div class="pj-status pj-done">Completed · 2025</div><div class="pj-title">Celestia Penthouse Interiors</div><div class="pj-loc">📍 Whitefield, Bengaluru</div><div class="pj-meta"><div class="pj-meta-item"><strong>4,200</strong>sq ft</div><div class="pj-meta-item"><strong>Modern</strong>Luxury</div></div></div></div>
+    <div class="proj-card reveal" style="transition-delay:.14s" data-cat="completed interior"><div class="proj-card-img"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=85&auto=format&fit=crop" alt="Corporate Office" loading="lazy"/><div class="proj-type-badge">Interiors</div></div><div class="proj-card-body"><div class="pj-status pj-done">Completed · 2024</div><div class="pj-title">Corporate Park — Floor 18</div><div class="pj-loc">📍 Indiranagar, Bengaluru</div><div class="pj-meta"><div class="pj-meta-item"><strong>8,000</strong>sq ft</div><div class="pj-meta-item"><strong>Minimal</strong>Style</div></div></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="ft-grid">
+    <div class="ft-brand"><div class="ft-logo-wrap"><img class="ft-logo-img" src="logo.png" alt="Aurenza Group"/><div class="ft-logo-text"><div class="ft-name">Aurenza Group</div><div class="ft-city">Bengaluru · Est. 2025</div></div></div><p class="ft-desc">Premium real estate marketing, bespoke interiors, and precision construction.</p><div class="ft-socials"><a class="ft-soc" href="#">ig</a><a class="ft-soc" href="#">in</a><a class="ft-soc" href="#">yt</a><a class="ft-soc" href="#">fb</a></div></div>
+    <div class="ft-col"><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+    <div class="ft-col"><h4>Services</h4><ul><li><a href="interiors.html">Interiors</a></li><li><a href="construction.html">Construction</a></li></ul></div>
+    <div class="ft-col"><h4>Contact</h4><ul><li><a href="tel:+919876543210">+91 98765 43210</a></li><li><a href="mailto:hello@aurenzagroup.in">hello@aurenzagroup.in</a></li><li><a>Indiranagar, Bengaluru</a></li></ul></div>
+  </div>
+  <div class="ft-bottom"><div class="ft-copy">© 2025 Aurenza Group.</div><div class="ft-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+function filterProj(cat, btn) {
+  document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.proj-card').forEach(card => {
+    const cats = card.dataset.cat || '';
+    card.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+  });
+}
+</script>
+
+<!-- STICKY CONTACT ICONS -->
+<div class="sticky-icons">
+  <a class="si-item si-wa" href="https://wa.me/919876543210" target="_blank" rel="noopener">
+    <div class="si-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+    <span class="si-label">WhatsApp</span>
+  </a>
+  <a class="si-item si-ph" href="tel:+919876543210">
+    <div class="si-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#4A90D9" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12 19.79 19.79 0 0 1 1.93 3.4 2 2 0 0 1 3.9 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+    <span class="si-label">Call Now</span>
+  </a>
+  <a class="si-item si-em" href="mailto:hello@aurenzagroup.in">
+    <div class="si-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+    <span class="si-label">Email Us</span>
+  </a>
+  <a class="si-item si-ig" href="https://instagram.com/aurenzagroup" target="_blank" rel="noopener">
+    <div class="si-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+    <span class="si-label">Instagram</span>
+  </a>
+</div>
+</body>
+</html>

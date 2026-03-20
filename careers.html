@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Careers – Aurenza Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* VALUES */
+.values-sec{padding:90px 5%;background:var(--dark-2)}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.value-card{padding:30px 24px;border:1px solid rgba(255,255,255,.07);transition:border-color .3s,transform .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+.value-card:hover{border-color:rgba(200,151,42,.3);transform:translateY(-4px)}
+.value-card::before{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .4s}
+.value-card:hover::before{width:100%}
+.value-icon{width:48px;height:48px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(200,151,42,.22);background:rgba(200,151,42,.06);}
+.value-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--gold-2);margin-bottom:9px}
+.value-desc{font-size:.78rem;color:var(--muted);line-height:1.75}
+
+/* OPEN ROLES */
+.jobs-sec{padding:90px 5%;background:var(--dark-3)}
+.jobs-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.job-card{display:flex;align-items:center;gap:20px;padding:24px 26px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);transition:border-color .3s,background .3s,transform .3s;cursor:pointer}
+.job-card:hover{border-color:rgba(200,151,42,.3);background:rgba(200,151,42,.03);transform:translateX(4px)}
+.job-dept-dot{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.job-info{flex:1;min-width:0}
+.job-new{display:inline-block;font-size:.48rem;letter-spacing:.2em;text-transform:uppercase;background:var(--gold);color:var(--dark);padding:2px 7px;font-weight:700;margin-left:8px;vertical-align:middle}
+.job-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--white);margin-bottom:4px}
+.job-meta{font-size:.72rem;color:var(--muted)}
+.job-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.job-tag{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4)}
+.job-apply{padding:10px 24px;background:var(--gold);color:var(--dark);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;cursor:pointer;border:none;font-family:'Jost',sans-serif;transition:background .2s;white-space:nowrap;flex-shrink:0}
+.job-apply:hover{background:var(--gold-2)}
+
+/* PERKS */
+.perks-sec{padding:90px 5%;background:var(--dark-2)}
+.perks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.perk-card{padding:28px 22px;border:1px solid rgba(255,255,255,.07);text-align:center;transition:border-color .3s,transform .3s}
+.perk-card:hover{border-color:rgba(200,151,42,.25);transform:translateY(-4px)}
+.perk-icon{width:48px;height:48px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(200,151,42,.22);background:rgba(200,151,42,.06);}
+.perk-title{font-size:.8rem;font-weight:600;color:var(--gold-2);margin-bottom:7px;letter-spacing:.04em}
+.perk-desc{font-size:.73rem;color:var(--muted);line-height:1.65}
+
+/* CULTURE */
+.culture-sec{padding:90px 5%;background:var(--dark-3)}
+.culture-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.culture-images{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:4px}
+.ci-1{grid-column:1/2;grid-row:1/3;overflow:hidden}
+.ci-2,.ci-3{overflow:hidden}
+.culture-images img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.culture-images div:hover img{transform:scale(1.05)}
+.culture-quote{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:rgba(255,255,255,.7);line-height:1.7;margin:20px 0;padding-left:20px;border-left:3px solid var(--gold)}
+.culture-author{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+
+/* APPLY FORM */
+.apply-sec{padding:90px 5%;background:var(--dark-2)}
+.apply-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start}
+.apply-info{}
+.apply-info p{font-size:.85rem;color:var(--muted);line-height:1.8;margin-bottom:24px}
+.contact-detail{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(255,255,255,.06);margin-bottom:12px}
+.cd-icon{font-size:1.1rem}
+.cd-text{font-size:.78rem;color:rgba(255,255,255,.5)}
+.apply-form{background:var(--dark-3);border:1px solid rgba(255,255,255,.07);padding:36px 32px}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;color:var(--white);margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.form-group label{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--white);font-family:'Jost',sans-serif;font-size:.82rem;padding:11px 14px;transition:border-color .2s;outline:none;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.2)}
+.form-group select option{background:var(--dark-3);color:var(--white)}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-submit{width:100%;padding:14px;background:var(--gold);color:var(--dark);font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;border:none;cursor:pointer;transition:background .2s,transform .2s;margin-top:6px}
+.form-submit:hover{background:var(--gold-2);transform:translateY(-2px)}
+
+@media(max-width:900px){
+  .values-grid{grid-template-columns:1fr 1fr}
+  .perks-grid{grid-template-columns:1fr 1fr}
+  .culture-grid{grid-template-columns:1fr}
+  .apply-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .values-sec,.jobs-sec,.perks-sec,.culture-sec,.apply-sec{padding:60px 4%}
+  .values-grid{grid-template-columns:1fr}
+  .job-card{flex-direction:column;align-items:flex-start;gap:14px}
+  .job-apply{width:100%;text-align:center}
+  .perks-grid{grid-template-columns:1fr 1fr}
+  .culture-images{grid-template-columns:1fr;grid-template-rows:auto}
+  .ci-1{grid-column:auto;grid-row:auto;height:200px}
+  .ci-2,.ci-3{height:180px}
+  .apply-form{padding:24px 18px}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .perks-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="index.html"><img src="logo.png" alt="Aurenza Group"/><div class="nav-logo-text"><div class="nav-logo-name">Aurenza Group</div><div class="nav-logo-sub">Bengaluru · Est. 2025</div></div></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="interiors.html">Interiors</a></li>
+    <li><a href="construction.html">Construction</a></li><li><a href="projects.html">Projects</a></li>
+    <li><a href="careers.html" class="active">Careers</a></li>
+    <li><a href="index.html#contact-footer" class="nav-cta">Enquire</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="index.html">Home</a><a href="interiors.html">Interiors</a>
+  <a href="construction.html">Construction</a><a href="projects.html">Projects</a>
+  <a href="careers.html" class="active">Careers</a>
+  <a href="index.html#contact-footer" class="mob-cta-btn" onclick="toggleMenu()">Enquire Now</a>
+</div>
+
+<div class="page-hero" style="background:linear-gradient(rgba(8,7,5,.78),rgba(8,7,5,.88)),url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=85&auto=format&fit=crop') center/cover no-repeat">
+  <div class="page-hero-content">
+    <div class="page-badge">Join Our Team</div>
+    <h1 class="section-title" style="color:var(--white)">Build Something That <em>Outlasts All of Us</em></h1>
+    <div class="ph-divider"><span></span><i></i><span></span></div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<section class="values-sec">
+  <div class="reveal" style="margin-bottom:48px">
+    <div class="gold-tag">Our Culture</div>
+    <h2 class="section-title" style="color:var(--white)">What We <em>Stand For</em></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.4)">Six principles that guide every decision we make — on site and off.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal"><div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div class="value-title">Ownership Mindset</div><div class="value-desc">Every team member owns their work completely — from first draft to final handover. No excuses, no hand-offs.</div></div>
+    <div class="value-card reveal" style="transition-delay:.08s"><div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="value-title">Move Fast</div><div class="value-desc">We act decisively, iterate quickly, and don't let perfect become the enemy of excellent.</div></div>
+    <div class="value-card reveal" style="transition-delay:.16s"><div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><polyline points="12 3 20 9 12 21 4 9 12 3"/><line x1="4" y1="9" x2="20" y2="9"/></svg></div><div class="value-title">Quality Over Everything</div><div class="value-desc">Compromising on quality is not in our vocabulary. If it's worth doing, it's worth doing brilliantly.</div></div>
+    <div class="value-card reveal"><div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="value-title">Radical Transparency</div><div class="value-desc">Open books, honest conversations, and genuine feedback at every level of the organisation.</div></div>
+    <div class="value-card reveal" style="transition-delay:.08s"><div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><path d="M12 22V12M12 12C12 7 17 3 21 3c0 4-3 9-9 9zM12 12C12 7 7 3 3 3c0 4 3 9 9 9z"/></svg></div><div class="value-title">Grow Together</div><div class="value-desc">Your growth is our growth. We invest deeply in learning, mentorship, and career development.</div></div>
+    <div class="value-card reveal" style="transition-delay:.16s"><div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg></div><div class="value-title">Smart Not Busy</div><div class="value-desc">We optimise for outcomes, not hours. Work smarter, rest better, deliver more.</div></div>
+  </div>
+</section>
+
+<!-- OPEN ROLES -->
+<section class="jobs-sec">
+  <div class="reveal" style="margin-bottom:36px">
+    <div class="gold-tag">Open Positions</div>
+    <h2 class="section-title" style="color:var(--white)">Current <em>Openings</em></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.4)">We're building a world-class team — come build with us.</p>
+  </div>
+  <div class="jobs-list">
+    <div class="job-card reveal"><div class="job-dept-dot"></div><div class="job-info"><div class="job-title">Senior Interior Designer<span class="job-new">New</span></div><div class="job-meta">Interiors · Bengaluru · Full-Time</div><div class="job-tags"><span class="job-tag">3D Viz</span><span class="job-tag">AutoCAD</span><span class="job-tag">3+ yrs</span></div></div><button class="job-apply" onclick="document.getElementById('apply-form-sec').scrollIntoView({behavior:'smooth'})">Apply Now</button></div>
+    <div class="job-card reveal" style="transition-delay:.06s"><div class="job-dept-dot"></div><div class="job-info"><div class="job-title">Site Engineer – Civil</div><div class="job-meta">Construction · Bengaluru · Full-Time</div><div class="job-tags"><span class="job-tag">B.Tech Civil</span><span class="job-tag">IS Code</span><span class="job-tag">2+ yrs</span></div></div><button class="job-apply" onclick="document.getElementById('apply-form-sec').scrollIntoView({behavior:'smooth'})">Apply Now</button></div>
+    <div class="job-card reveal" style="transition-delay:.12s"><div class="job-dept-dot"></div><div class="job-info"><div class="job-title">Real Estate Marketing Manager<span class="job-new">New</span></div><div class="job-meta">Marketing · Bengaluru · Full-Time</div><div class="job-tags"><span class="job-tag">Digital Marketing</span><span class="job-tag">Lead Gen</span><span class="job-tag">4+ yrs</span></div></div><button class="job-apply" onclick="document.getElementById('apply-form-sec').scrollIntoView({behavior:'smooth'})">Apply Now</button></div>
+    <div class="job-card reveal" style="transition-delay:.18s"><div class="job-dept-dot"></div><div class="job-info"><div class="job-title">Project Coordinator</div><div class="job-meta">Operations · Bengaluru · Full-Time</div><div class="job-tags"><span class="job-tag">MS Project</span><span class="job-tag">Client Facing</span><span class="job-tag">2+ yrs</span></div></div><button class="job-apply" onclick="document.getElementById('apply-form-sec').scrollIntoView({behavior:'smooth'})">Apply Now</button></div>
+    <div class="job-card reveal" style="transition-delay:.24s"><div class="job-dept-dot"></div><div class="job-info"><div class="job-title">3D Visualisation Artist<span class="job-new">New</span></div><div class="job-meta">Interiors · Bengaluru · Full-Time</div><div class="job-tags"><span class="job-tag">3ds Max</span><span class="job-tag">Lumion</span><span class="job-tag">V-Ray</span></div></div><button class="job-apply" onclick="document.getElementById('apply-form-sec').scrollIntoView({behavior:'smooth'})">Apply Now</button></div>
+    <div class="job-card reveal" style="transition-delay:.3s"><div class="job-dept-dot"></div><div class="job-info"><div class="job-title">Sales Executive – Residential</div><div class="job-meta">Sales · Bengaluru · Full-Time</div><div class="job-tags"><span class="job-tag">Real Estate</span><span class="job-tag">Client Relations</span><span class="job-tag">1+ yr</span></div></div><button class="job-apply" onclick="document.getElementById('apply-form-sec').scrollIntoView({behavior:'smooth'})">Apply Now</button></div>
+  </div>
+</section>
+
+<!-- PERKS -->
+<section class="perks-sec">
+  <div class="reveal" style="margin-bottom:36px">
+    <div class="gold-tag">Why Join Us</div>
+    <h2 class="section-title" style="color:var(--white)">Life at <em>Aurenza Group</em></h2>
+  </div>
+  <div class="perks-grid">
+    <div class="perk-card reveal"><div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="perk-title">Competitive Salary</div><div class="perk-desc">Market-leading compensation with performance bonuses and equity options.</div></div>
+    <div class="perk-card reveal" style="transition-delay:.07s"><div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="perk-title">Career Growth</div><div class="perk-desc">Structured plans, mentorship from founders, and fast-track promotions.</div></div>
+    <div class="perk-card reveal" style="transition-delay:.14s"><div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="perk-title">Health Insurance</div><div class="perk-desc">Comprehensive family health coverage from day one, no waiting period.</div></div>
+    <div class="perk-card reveal" style="transition-delay:.21s"><div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="perk-title">Property Discount</div><div class="perk-desc">Exclusive employee discounts on Aurenza Group properties and projects.</div></div>
+    <div class="perk-card reveal"><div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="perk-title">Learning Budget</div><div class="perk-desc">Annual budget for courses, certifications, and professional development.</div></div>
+    <div class="perk-card reveal" style="transition-delay:.07s"><div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div class="perk-title">Founder Access</div><div class="perk-desc">Direct access to leadership — flat hierarchy, open doors, real mentorship.</div></div>
+    <div class="perk-card reveal" style="transition-delay:.14s"><div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="perk-title">Flexible Culture</div><div class="perk-desc">Results-driven environment where work-life balance is genuinely respected.</div></div>
+    <div class="perk-card reveal" style="transition-delay:.21s"><div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="28" height="28"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div class="perk-title">Team Events</div><div class="perk-desc">Quarterly outings, annual retreats, and celebrations for every milestone.</div></div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section class="culture-sec">
+  <div class="culture-grid">
+    <div class="reveal-left">
+      <div class="gold-tag">Our Story</div>
+      <h2 class="section-title" style="color:var(--white)">A Culture Built on <em>Excellence</em></h2>
+      <p style="font-size:.85rem;color:var(--muted);line-height:1.8;margin-bottom:20px">We're not just building structures — we're building a company where the best people in Bengaluru's real estate industry want to work. A place where great work is celebrated, growth is real, and the mission is genuinely meaningful.</p>
+      <blockquote class="culture-quote">We hire people who care deeply about their craft and give them the freedom and resources to do the best work of their lives.</blockquote>
+      <div class="culture-author">— Founders, Aurenza Group</div>
+    </div>
+    <div class="culture-images reveal-right">
+      <div class="ci-1"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=85&auto=format&fit=crop" alt="Team" loading="lazy"/></div>
+      <div class="ci-2"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600&q=85&auto=format&fit=crop" alt="Office" loading="lazy"/></div>
+      <div class="ci-3"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=85&auto=format&fit=crop" alt="Work" loading="lazy"/></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY FORM -->
+<section class="apply-sec" id="apply-form-sec">
+  <div class="apply-grid">
+    <div class="reveal-left">
+      <div class="gold-tag">Get In Touch</div>
+      <h2 class="section-title" style="color:var(--white)">Ready to <em>Join Us?</em></h2>
+      <p class="apply-info p">Send us your details and we'll be in touch within 2 business days. We review every application personally.</p>
+      <div class="contact-detail"><div class="cd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="cd-text">careers@aurenzagroup.in</div></div>
+      <div class="contact-detail"><div class="cd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="18" height="18"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="cd-text">Indiranagar, Bengaluru – 560 038</div></div>
+      <div class="contact-detail"><div class="cd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.5" width="18" height="18"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12 19.79 19.79 0 0 1 1.93 3.4 2 2 0 0 1 3.9 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div class="cd-text">+91 98765 43210</div></div>
+    </div>
+    <div class="apply-form reveal-right">
+      <div class="form-title">Apply Now</div>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name"/></div>
+        <div class="form-group"><label>Email *</label><input type="email" placeholder="you@example.com"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+        <div class="form-group"><label>Current City</label><input type="text" placeholder="Bengaluru"/></div>
+      </div>
+      <div class="form-group"><label>Role Applying For *</label>
+        <select>
+          <option value="">Select a role</option>
+          <option>Senior Interior Designer</option>
+          <option>Site Engineer – Civil</option>
+          <option>Real Estate Marketing Manager</option>
+          <option>Project Coordinator</option>
+          <option>3D Visualisation Artist</option>
+          <option>Sales Executive – Residential</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Portfolio / LinkedIn URL</label><input type="url" placeholder="https://"/></div>
+      <div class="form-group"><label>Why Aurenza? (Cover Note)</label><textarea placeholder="Tell us why you want to join Aurenza Group and what you'd bring to the team..."></textarea></div>
+      <button class="form-submit" onclick="handleApply()">Submit Application →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="ft-grid">
+    <div class="ft-brand"><div class="ft-logo-wrap"><img class="ft-logo-img" src="logo.png" alt="Aurenza Group"/><div class="ft-logo-text"><div class="ft-name">Aurenza Group</div><div class="ft-city">Bengaluru · Est. 2025</div></div></div><p class="ft-desc">Premium real estate marketing, bespoke interiors, and precision construction.</p><div class="ft-socials"><a class="ft-soc" href="#">ig</a><a class="ft-soc" href="#">in</a><a class="ft-soc" href="#">yt</a><a class="ft-soc" href="#">fb</a></div></div>
+    <div class="ft-col"><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+    <div class="ft-col"><h4>Services</h4><ul><li><a href="interiors.html">Interiors</a></li><li><a href="construction.html">Construction</a></li></ul></div>
+    <div class="ft-col"><h4>Contact</h4><ul><li><a href="tel:+919876543210">+91 98765 43210</a></li><li><a href="mailto:careers@aurenzagroup.in">careers@aurenzagroup.in</a></li><li><a>Indiranagar, Bengaluru</a></li></ul></div>
+  </div>
+  <div class="ft-bottom"><div class="ft-copy">© 2025 Aurenza Group.</div><div class="ft-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+function handleApply() {
+  alert('Thank you for your application! We will review it and get back to you within 2 business days.');
+}
+</script>
+
+<!-- STICKY CONTACT ICONS -->
+<div class="sticky-icons">
+  <a class="si-item si-wa" href="https://wa.me/919876543210" target="_blank" rel="noopener">
+    <div class="si-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+    <span class="si-label">WhatsApp</span>
+  </a>
+  <a class="si-item si-ph" href="tel:+919876543210">
+    <div class="si-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#4A90D9" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12 19.79 19.79 0 0 1 1.93 3.4 2 2 0 0 1 3.9 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+    <span class="si-label">Call Now</span>
+  </a>
+  <a class="si-item si-em" href="mailto:hello@aurenzagroup.in">
+    <div class="si-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#E4BC5A" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+    <span class="si-label">Email Us</span>
+  </a>
+  <a class="si-item si-ig" href="https://instagram.com/aurenzagroup" target="_blank" rel="noopener">
+    <div class="si-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+    <span class="si-label">Instagram</span>
+  </a>
+</div>
+</body>
+</html>
